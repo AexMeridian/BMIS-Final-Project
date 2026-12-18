@@ -12,7 +12,7 @@
   <div class="wrap">
     <div class="kit-grid">
       <article class="kit-card featured">
-        <img class="kit-art" src="{{ url_for('static', filename='img/room/kits/bundle.jpg') }}" alt="A fully furnished dorm room with all six kits" width="1100" height="825">
+        <img class="kit-art" src="{{ url_for('static', filename='img/room/kits/bundle.jpg') }}" alt="A fully furnished dorm room with all six kits" width="900" height="675">
         <div class="kit-body">
           <span class="tag">Best value · save {{ money(bundle.separate - bundle.price) }}</span>
           <h3>{{ bundle.name }}</h3>
@@ -28,7 +28,7 @@
 
       {% for id, k in kits.items() %}
       <article class="kit-card">
-        <div class="kit-media"><img class="kit-art" src="{{ url_for('static', filename='img/room/kits/' ~ id ~ '.jpg') }}" alt="{{ k.name }} items in a dorm room" width="1100" height="733" loading="lazy"><span class="tag">save {{ money(k.separate - k.price) }}</span></div>
+        <div class="kit-media"><img class="kit-art" src="{{ url_for('static', filename='img/room/kits/' ~ id ~ '.jpg') }}" alt="{{ k.name }} items in a dorm room" width="900" height="600" loading="lazy"><span class="tag">save {{ money(k.separate - k.price) }}</span></div>
         <div class="kit-body">
           <h3>{{ k.name }}</h3>
           <ul>{% for item in k['items'] %}<li>{{ item }}</li>{% endfor %}</ul>
