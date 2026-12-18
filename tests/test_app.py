@@ -241,3 +241,23 @@ def test_most_popular_kit(client, app):
     login(client)
     html = client.get("/admin").get_data(as_text=True)
     assert re.search(r"Most popular kit</div><div class=\"num\">(Sleep|Bath) Kit", html)
+
+
+def test_home_delivery_order_works(client, app):
+    token = get_csrf(client)
+    data = good_form(token, delivery="home", street="123 Main St", city="Austin", state="tx", zip="78701")
+    data.pop("hall", None); data.pop("room", None)
+    r = client.post("/order", data=data)
+    assert r.status_code == 303
+    page = client.get(r.headers["Location"]).get_data(as_text=True)
+    assert "123 Main St, Austin, TX 78701" in page and "room (home)" not in page
+    admin = db.list_orders(app.config["DATABASE"])[0]
+    assert admin["room"] == "(home)"
+
+
+def test_home_delivery_validation(client, app):
+    token = get_csrf(client)
+    base = dict(delivery="home", street="123 Main St", city="Austin", state="TX", zip="78701")
+    for bad in (dict(street=""), dict(city="<b>"), dict(state="Texas"), dict(zip="1234"), dict(zip="abcde")):
+        d = good_form(token, **{**base, **bad}); d.pop("hall", None); d.pop("room", None)
+        assert client.post("/order", data=d).status_code == 422, bad

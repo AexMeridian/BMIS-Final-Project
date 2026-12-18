@@ -23,6 +23,15 @@ document.addEventListener('DOMContentLoaded', function () {
   function money(n) { return '$' + n; }
   function esc(t) { var d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
 
+  function setDelivery() {
+    var home = form.delivery.value === 'home';
+    [['grp-hall', !home], ['grp-home', home]].forEach(function (g) {
+      var box = $(g[0]); box.hidden = !g[1];
+      Array.prototype.forEach.call(box.querySelectorAll('input'), function (i) { i.disabled = !g[1]; i.required = g[1] && ['hall', 'room', 'street', 'city', 'state', 'zip'].indexOf(i.name) > -1; });
+    });
+  }
+  Array.prototype.forEach.call(form.querySelectorAll('input[name="delivery"]'), function (r) { r.addEventListener('change', function () { setDelivery(); render(); }); });
+
   function render() {
     var chosen = boxes.filter(function (b) { return b.checked; });
     var total = 0, sep = 0, html = '';
@@ -35,8 +44,10 @@ document.addEventListener('DOMContentLoaded', function () {
     $('s-total').textContent = money(total); $('s-sep').textContent = money(sep); $('s-save').textContent = money(sep - total);
     function put(id, v, ph) { var el = $(id); if (v) el.textContent = v; else el.innerHTML = '<span class="empty">' + ph + '</span>'; }
     put('s-name', form.name.value.trim(), 'your name');
-    put('s-hall', form.hall.value.trim(), 'college and hall');
-    put('s-room', form.room.value.trim(), 'room #');
+    var home = form.delivery.value === 'home', v = function (n) { return form[n].value.trim(); }, dest = '';
+    if (home) { if (v('street') || v('city')) dest = [v('street'), v('city')].filter(Boolean).join(', ') + (v('state') || v('zip') ? ', ' + (v('state').toUpperCase() + ' ' + v('zip')).trim() : ''); }
+    else if (v('hall')) dest = v('hall') + (v('room') ? ', room ' + v('room') : '');
+    put('s-dest', dest, 'hall or home address');
     var d = form.move_in.value, txt = '';
     if (d) { var p = d.split('-'); txt = new Date(+p[0], +p[1] - 1, +p[2]).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' }); }
     put('s-date', txt, 'pick a date');
@@ -46,7 +57,7 @@ document.addEventListener('DOMContentLoaded', function () {
   boxes.forEach(function (b) { b.addEventListener('change', function () { normalise(b); render(); $('kits-err').textContent = ''; }); });
   form.addEventListener('input', render);
   form.addEventListener('change', render);
-  normalise(null); render();
+  normalise(null); setDelivery(); render();
 
   form.addEventListener('submit', function (e) {
     if (!boxes.some(function (b) { return b.checked; })) {

@@ -43,7 +43,7 @@
         <td><strong>{{ o.order_no }}</strong>{% if o.is_sample %}<br><span class="chip-sample">SAMPLE</span>{% endif %}</td>
         <td>{{ o.created_at|when }}</td>
         <td>{{ o.name }}<br><small class="soft-p">{{ o.email }}</small></td>
-        <td>{{ o.hall }} · {{ o.room }}<br><small class="soft-p">move-in {{ o.move_in }}</small></td>
+        <td>{{ o|dest }}<br><small class="soft-p">{{ "home delivery" if o.room == "(home)" else "dorm delivery" }} · by {{ o.move_in }}</small></td>
         <td>{{ o.label }}</td>
         <td class="num"><strong>{{ money(o.total_cents) }}</strong></td>
       </tr>

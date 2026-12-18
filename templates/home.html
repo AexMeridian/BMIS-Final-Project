@@ -11,7 +11,7 @@
          data-order-url="{{ url_for('order') }}">
       <div class="hero-left">
         <h1 class="display"><span class="ln"><span>Your whole</span></span><span class="ln"><span>dorm room,</span></span><span class="ln"><span class="price-hl">{{ money(bundle.price) }}.</span></span></h1>
-        <p class="lead">Six kits, one box, at your hall before move-in. Furnish the room on the right and watch the price.</p>
+        <p class="lead">Six kits, one box, at your hall or your door before move-in. Furnish the room on the right and watch the price.</p>
         <div class="panel" role="group" aria-labelledby="panel-h">
           <h2 id="panel-h" class="sr-only">Choose your kits</h2>
           <button class="btn bundle-btn" type="button" id="fill-btn">Fill the whole room · {{ money(bundle.price) }}</button>
@@ -129,7 +129,7 @@
   <div class="wrap">
     <h2>Move-in is coming. Be ready.</h2>
     <div class="cta-side">
-      <p>Pick your kits, tell us your hall, and your room is waiting when you arrive.</p>
+      <p>Pick your kits, tell us where to ship, and your room is waiting when you arrive.</p>
       <a class="btn big" data-order-link href="{{ url_for('order') }}">Start my order</a>
     </div>
   </div>

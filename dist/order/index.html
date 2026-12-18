@@ -42,7 +42,7 @@
 <section class="section form-sec">
   <div class="wrap order-layout">
     <form method="get" action="/confirmation-demo/" id="order-form" novalidate>
-      <input type="hidden" name="csrf_token" value="Lt8zj0d9TdmEdZzDUrnHlDXKPCsMsrGJXTbooo5xvR8">
+      <input type="hidden" name="csrf_token" value="hUvpIrdw47wuaRw3GCoLzafJ0opTXoA4WGvUnn12yqY">
       
 
       <fieldset id="kit-fs" aria-describedby="kits-err">
@@ -96,17 +96,41 @@
           <input id="email" name="email" type="email" autocomplete="email" maxlength="120" required value="" >
           <span class="hint">We'd send your tracking link here. (We won't, it's a class project.)</span>
           </div>
-        <div class="row2">
-          <div class="field "><label for="hall">College and residence hall</label>
-            <input id="hall" name="hall" maxlength="80" required autocomplete="off" placeholder="e.g. State University, Maple Hall" value="" >
-            </div>
-          <div class="field "><label for="room">Room number</label>
-            <input id="room" name="room" maxlength="8" required placeholder="e.g. 214" value="" >
-            </div>
+        
+        <fieldset class="deliver-pick">
+          <legend>Deliver to</legend>
+          <label class="radio"><input type="radio" name="delivery" value="hall" checked> A residence hall</label>
+          <label class="radio"><input type="radio" name="delivery" value="home" > A home address</label>
+        </fieldset>
+        <div id="grp-hall" >
+          <div class="row2">
+            <div class="field "><label for="hall">College and residence hall</label>
+              <input id="hall" name="hall" maxlength="80" autocomplete="off" required  placeholder="e.g. State University, Maple Hall" value="" >
+              </div>
+            <div class="field "><label for="room">Room number</label>
+              <input id="room" name="room" maxlength="8" required  placeholder="e.g. 214" value="" >
+              </div>
+          </div>
         </div>
-        <div class="field "><label for="move_in">Move-in date</label>
+        <div id="grp-home" hidden>
+          <div class="field "><label for="street">Street address</label>
+            <input id="street" name="street" maxlength="60" autocomplete="street-address" disabled placeholder="e.g. 123 Main St, Apt 4" value="" >
+            </div>
+          <div class="row3">
+            <div class="field "><label for="city">City</label>
+              <input id="city" name="city" maxlength="40" autocomplete="address-level2" disabled value="" >
+              </div>
+            <div class="field "><label for="state">State</label>
+              <input id="state" name="state" maxlength="2" autocomplete="address-level1" disabled placeholder="WA" value="" >
+              </div>
+            <div class="field "><label for="zip">ZIP code</label>
+              <input id="zip" name="zip" inputmode="numeric" maxlength="5" autocomplete="postal-code" disabled placeholder="99201" value="" >
+              </div>
+          </div>
+        </div>
+        <div class="field "><label for="move_in">Delivery date</label>
           <input id="move_in" name="move_in" type="date" min="2026-12-18" max="2027-04-16" required value="2026-12-31" >
-          <span class="hint">We deliver to your residence hall the day before.</span>
+          <span class="hint">Pick the date you want it by. Dorm orders arrive the day before.</span>
           </div>
       </fieldset>
 
@@ -119,9 +143,8 @@
         <h3>Packing slip <span>BB-PENDING</span></h3>
         <dl>
           <dt>Ship to</dt><dd id="s-name"><span class="empty">your name</span></dd>
-          <dt>College</dt><dd id="s-hall"><span class="empty">college and hall</span></dd>
-          <dt>Room</dt><dd id="s-room"><span class="empty">room #</span></dd>
-          <dt>Move-in</dt><dd id="s-date"><span class="empty">pick a date</span></dd>
+          <dt>Deliver to</dt><dd id="s-dest"><span class="empty">hall or home address</span></dd>
+          <dt>Arrive by</dt><dd id="s-date"><span class="empty">pick a date</span></dd>
         </dl>
         <hr>
         <ul id="s-items" aria-live="polite"><li class="empty">No kits yet. Choose one on the left.</li></ul>
@@ -141,7 +164,7 @@
     <div class="foot">
       <div class="foot-pitch">
         <p class="foot-line">Your whole dorm room, $149.</p>
-        <p>Six kits, one box, delivered to your hall. Online only, from Spokane, WA.</p>
+        <p>Six kits, one box, delivered to your hall or home. Online only, from Spokane, WA.</p>
         <a class="btn small" data-order-link href="/order">Start an order</a>
       </div>
       <div>

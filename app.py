@@ -20,6 +20,11 @@ import db
 
 EMAIL_RE = re.compile(r"^[^@\s]{1,64}@[^@\s]{1,255}\.[^@\s]{2,}$")
 ROOM_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9 \-]{0,7}$")
+HOME_MARK = "(home)"   # stored in the room column when the order ships to a home address
+STREET_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9 ,.'#/\-]{4,59}$")
+CITY_RE = re.compile(r"^[A-Za-z][A-Za-z .'\-]{1,39}$")
+STATE_RE = re.compile(r"^[A-Za-z]{2}$")
+ZIP_RE = re.compile(r"^\d{5}$")
 HALL_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9 ,.'&#/()\-]{2,79}$")
 NAME_RE = re.compile(r"^[^\x00-\x1f<>]{2,60}$")
 
@@ -133,8 +138,9 @@ def create_app(test_config=None):
         errors, values = {}, {}
         values["name"] = (form.get("name") or "").strip()
         values["email"] = (form.get("email") or "").strip()
-        values["hall"] = (form.get("hall") or "").strip()
-        values["room"] = (form.get("room") or "").strip()
+        for f in ("hall", "room", "street", "city", "state", "zip"):
+            values[f] = (form.get(f) or "").strip()
+        values["delivery"] = "home" if form.get("delivery") == "home" else "hall"
         values["move_in"] = (form.get("move_in") or "").strip()
         raw = form.getlist("kits")
         values["kits"] = raw
@@ -147,10 +153,24 @@ def create_app(test_config=None):
             errors["name"] = "Enter your name (2-60 characters)."
         if not EMAIL_RE.match(values["email"]) or len(values["email"]) > 120:
             errors["email"] = "Enter a valid email address."
-        if not HALL_RE.match(values["hall"]):
-            errors["hall"] = "Enter your college and residence hall (3-80 characters)."
-        if not ROOM_RE.match(values["room"]):
-            errors["room"] = "Room number: letters, numbers or dashes, up to 8 characters."
+        if values["delivery"] == "home":
+            if not STREET_RE.match(values["street"]):
+                errors["street"] = "Enter your street address (5-60 characters)."
+            if not CITY_RE.match(values["city"]):
+                errors["city"] = "Enter your city."
+            if not STATE_RE.match(values["state"]):
+                errors["state"] = "Use the 2-letter state, like WA."
+            if not ZIP_RE.match(values["zip"]):
+                errors["zip"] = "Enter a 5-digit ZIP code."
+            if not errors.keys() & {"street", "city", "state", "zip"}:
+                values["state"] = values["state"].upper()
+                values["hall"] = f'{values["street"]}, {values["city"]}, {values["state"]} {values["zip"]}'
+                values["room"] = HOME_MARK
+        else:
+            if not HALL_RE.match(values["hall"]):
+                errors["hall"] = "Enter your college and residence hall (3-80 characters)."
+            if not ROOM_RE.match(values["room"]):
+                errors["room"] = "Room number: letters, numbers or dashes, up to 8 characters."
         try:
             d = date.fromisoformat(values["move_in"])
             lo, hi = catalog.move_in_bounds()
@@ -258,6 +278,10 @@ def create_app(test_config=None):
             abort(403)
         db.clear_samples(app.config["DATABASE"])
         return redirect(url_for("admin"), code=303)
+
+    @app.template_filter("dest")
+    def dest_filter(o):
+        return o["hall"] if o["room"] == HOME_MARK else f'{o["hall"]}, room {o["room"]}'
 
     @app.template_filter("when")
     def when(iso):
