@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — BunkBasics staff{% endblock %}
+{% block content %}
+<div class="admin-wrap"><div class="wrap">
+  <div class="admin-bar">
+    <div><h1>Orders &amp; revenue</h1></div>
+    <div class="admin-actions">
+      <form method="post" action="{{ url_for('admin_samples') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn" type="submit">Load sample orders</button></form>
+      {% if stats.samples or not show_samples %}
+      <form method="post" action="{{ url_for('admin_clear') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn white" type="submit">Delete sample orders</button></form>
+      {% endif %}
+      <a class="btn white" href="{{ url_for('admin') }}?samples={{ 0 if show_samples else 1 }}">{{ 'Hide' if show_samples else 'Show' }} samples</a>
+      <form method="post" action="{{ url_for('admin_logout') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn white" type="submit">Sign out</button></form>
+    </div>
+  </div>
+
+  {% if stats.samples %}<div class="sample-banner" role="note"><span class="chip-sample">SAMPLE</span> {{ stats.samples }} of the {{ stats.count }} orders below are made-up sample orders for the demo. {% set real = stats.count - stats.samples %}{{ real }} {{ 'is a real order' if real == 1 else 'are real orders' }} saved from the site.</div>{% endif %}
+
+  <div class="stat-cards">
+    <div class="stat-card"><div class="lbl">Orders received</div><div class="num">{{ stats.count }}</div><small>{{ stats.bundles }} whole-room bundle{{ '' if stats.bundles == 1 else 's' }}</small></div>
+    <div class="stat-card"><div class="lbl">Revenue</div><div class="num">{{ money(stats.revenue) }}</div><small>{{ money(stats.saved) }} saved by students</small></div>
+    <div class="stat-card hot"><div class="lbl">Most popular kit</div><div class="num">{% if stats.top and stats.top[1] %}{{ kits[stats.top[0]].name }}{% else %}—{% endif %}</div><small>{% if stats.top and stats.top[1] %}in {{ stats.top[1] }} order{{ '' if stats.top[1] == 1 else 's' }}{% else %}no orders yet{% endif %}</small></div>
+    <div class="stat-card"><div class="lbl">Average order</div><div class="num">{{ money((stats.revenue / stats.count)|round|int) if stats.count else '—' }}</div><small>per order</small></div>
+  </div>
+
+  <div class="card pop-card">
+    <h3>Kit popularity <span class="note-inline">(bundle orders count toward all six kits)</span></h3>
+    <div class="pop" role="list">
+      {% for id, c in stats.ranked %}
+      <div class="pop-row {% if stats.top and stats.top[0] == id and c %}top{% endif %}" role="listitem"><span>{{ kits[id].name }}</span><div class="pop-bar"><i style="width: {{ (c / stats.max * 100)|round(1) }}%"></i></div><span class="c">{{ c }}</span></div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <h2 class="h-sm">All orders</h2>
+  {% if orders %}
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Orders table">
+    <table>
+      <thead><tr><th>Order</th><th>Placed</th><th>Student</th><th>Delivery</th><th>Kits</th><th class="num">Total</th></tr></thead>
+      <tbody>
+      {% for o in orders %}
+      <tr class="{{ 'is-sample' if o.is_sample }}">
+        <td><strong>{{ o.order_no }}</strong>{% if o.is_sample %}<br><span class="chip-sample">SAMPLE</span>{% endif %}</td>
+        <td>{{ o.created_at|when }}</td>
+        <td>{{ o.name }}<br><small class="soft-p">{{ o.email }}</small></td>
+        <td>{{ o.hall }} · {{ o.room }}<br><small class="soft-p">move-in {{ o.move_in }}</small></td>
+        <td>{{ o.label }}</td>
+        <td class="num"><strong>{{ money(o.total_cents) }}</strong></td>
+      </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="card"><p style="margin:0">No orders yet. Place one from the site, or press <strong>Load sample orders</strong> to fill this page with clearly labeled demo data.</p></div>
+  {% endif %}
+</div></div>
+{% endblock %}

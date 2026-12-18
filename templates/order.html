@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block title %}Order — BunkBasics{% endblock %}
+{% block head %}<script src="{{ url_for('static', filename='js/order.js') }}" defer></script>{% endblock %}
+{% block content %}
+{% set chosen = values.get('kits', []) %}
+<section class="page-head">
+  <div class="wrap">
+    <h1>Place your order.</h1>
+    <p>Pick your kits, tell us where to deliver, and watch your packing slip fill in. No payment needed. This is a class project.</p>
+  </div>
+</section>
+
+<section class="section form-sec">
+  <div class="wrap order-layout">
+    <form method="post" action="{{ url_for('place_order') }}" id="order-form" novalidate>
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      {% if errors %}<div class="flash" role="alert" id="err-summary" tabindex="-1">Please fix the highlighted fields below.</div>{% endif %}
+
+      <fieldset id="kit-fs" aria-describedby="kits-err">
+        <legend><span class="stepn">1</span>Choose your kits</legend>
+        <div class="kit-pick">
+          <label class="pick bundle">
+            <input type="checkbox" name="kits" value="bundle" data-price="{{ (bundle.price/100)|int }}" data-separate="{{ (bundle.separate/100)|int }}" data-name="{{ bundle.name }}" data-items="All six kits" {% if 'bundle' in chosen %}checked{% endif %}>
+            <span class="tile"><span class="box"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#07080b" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>{{ bundle.name }}</b><small>All six kits · save {{ money(bundle.separate - bundle.price) }}</small></span><span class="p">{{ money(bundle.price) }}</span></span>
+          </label>
+          {% for id, k in kits.items() %}
+          <label class="pick">
+            <input type="checkbox" name="kits" value="{{ id }}" data-price="{{ (k.price/100)|int }}" data-separate="{{ (k.separate/100)|int }}" data-name="{{ k.name }}" data-items="{{ k['items']|join('|') }}" {% if id in chosen %}checked{% endif %}>
+            <span class="tile"><span class="box"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#07080b" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>{{ k.name }}</b><small>{{ k['items']|length }} items</small></span><span class="p">{{ money(k.price) }}</span></span>
+          </label>
+          {% endfor %}
+        </div>
+        <p class="errmsg" id="kits-err" role="alert">{{ errors.get('kits', '') }}</p>
+      </fieldset>
+
+      <fieldset>
+        <legend><span class="stepn">2</span>Where should it go?</legend>
+        <div class="field {% if errors.name %}err{% endif %}"><label for="name">Full name</label>
+          <input id="name" name="name" autocomplete="name" maxlength="60" required value="{{ values.get('name', '') }}" {% if errors.name %}aria-invalid="true" aria-describedby="name-err"{% endif %}>
+          {% if errors.name %}<span class="errmsg" id="name-err">{{ errors.name }}</span>{% endif %}</div>
+        <div class="field {% if errors.email %}err{% endif %}"><label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" maxlength="120" required value="{{ values.get('email', '') }}" {% if errors.email %}aria-invalid="true" aria-describedby="email-err"{% endif %}>
+          <span class="hint">We'd send your tracking link here. (We won't, it's a class project.)</span>
+          {% if errors.email %}<span class="errmsg" id="email-err">{{ errors.email }}</span>{% endif %}</div>
+        <div class="row2">
+          <div class="field {% if errors.hall %}err{% endif %}"><label for="hall">Residence hall</label>
+            <select id="hall" name="hall" required {% if errors.hall %}aria-invalid="true" aria-describedby="hall-err"{% endif %}>
+              <option value="">Choose a hall…</option>
+              {% for h in halls %}<option value="{{ h }}" {% if values.get('hall') == h %}selected{% endif %}>{{ h }}</option>{% endfor %}
+            </select>
+            {% if errors.hall %}<span class="errmsg" id="hall-err">{{ errors.hall }}</span>{% endif %}</div>
+          <div class="field {% if errors.room %}err{% endif %}"><label for="room">Room number</label>
+            <input id="room" name="room" maxlength="8" required placeholder="e.g. 214" value="{{ values.get('room', '') }}" {% if errors.room %}aria-invalid="true" aria-describedby="room-err"{% endif %}>
+            {% if errors.room %}<span class="errmsg" id="room-err">{{ errors.room }}</span>{% endif %}</div>
+        </div>
+        <div class="field {% if errors.move_in %}err{% endif %}"><label for="move_in">Move-in date</label>
+          <input id="move_in" name="move_in" type="date" min="{{ min_date }}" max="{{ max_date }}" required value="{{ values.get('move_in', default_date) }}" {% if errors.move_in %}aria-invalid="true" aria-describedby="move_in-err"{% endif %}>
+          <span class="hint">We deliver to your hall the day before.</span>
+          {% if errors.move_in %}<span class="errmsg" id="move_in-err">{{ errors.move_in }}</span>{% endif %}</div>
+      </fieldset>
+
+      <p class="notice"><strong>Simulated order.</strong> There are no payment fields, nothing is charged, and nothing ships. Prices are set and checked by our server when you submit.</p>
+      <button class="btn blue big" type="submit">Place my order</button>
+    </form>
+
+    <aside class="slip-wrap" aria-label="Live packing slip">
+      <div class="slip" id="slip">
+        <h3>Packing slip <span>BB-PENDING</span></h3>
+        <dl>
+          <dt>Ship to</dt><dd id="s-name"><span class="empty">your name</span></dd>
+          <dt>Hall</dt><dd id="s-hall"><span class="empty">pick a hall</span></dd>
+          <dt>Room</dt><dd id="s-room"><span class="empty">room #</span></dd>
+          <dt>Move-in</dt><dd id="s-date"><span class="empty">pick a date</span></dd>
+        </dl>
+        <hr>
+        <ul id="s-items" aria-live="polite"><li class="empty">No kits yet. Choose one on the left.</li></ul>
+        <hr>
+        <div class="tot"><span>Bought separately</span><span id="s-sep">$0</span></div>
+        <div class="tot save"><span>You save</span><span id="s-save">$0</span></div>
+        <div class="tot grand"><span>Total</span><span id="s-total">$0</span></div>
+        <div class="stamp">NO PAYMENT<br>NEEDED</div>
+      </div>
+    </aside>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Staff sign-in — BunkBasics{% endblock %}
+{% block content %}
+<section class="section"><div class="wrap">
+  <div class="card login-card">
+    <h1 class="h-sm">Dashboard sign-in</h1>
+    {% if disabled %}
+      <div class="notice"><strong>Admin is turned off.</strong> Set the <code>BUNKBASICS_ADMIN_PASSWORD</code> environment variable and restart the server to enable it.</div>
+    {% endif %}
+    {% for m in get_flashed_messages() %}<div class="flash" role="alert">{{ m }}</div>{% endfor %}
+    <form method="post" action="{{ url_for('admin_login') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <div class="field"><label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" required {% if disabled %}disabled{% endif %}></div>
+      <button class="btn blue" type="submit" {% if disabled %}disabled{% endif %}>Sign in</button>
+    </form>
+  </div>
+</div></section>
+{% endblock %}

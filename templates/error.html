@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} — BunkBasics{% endblock %}
+{% block content %}
+<section class="err-page"><div class="wrap">
+  <div class="code">{{ code }}</div>
+  <h1 class="h-sm">{{ title }}</h1>
+  <p class="lead center">{{ message }}</p>
+  <p><a class="btn blue" href="{{ url_for('home') }}">Back to home</a></p>
+</div></section>
+{% endblock %}

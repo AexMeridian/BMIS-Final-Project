@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Kits — BunkBasics{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div class="wrap">
+    <h1>Six kits. One bundle.</h1>
+    <p>Everything a first-year needs, grouped so you can buy exactly what's missing, or take the whole room and save the most.</p>
+  </div>
+</section>
+
+<section class="section kits-sec">
+  <div class="wrap">
+    <div class="kit-grid">
+      <article class="kit-card featured">
+        <img class="kit-art" src="{{ url_for('static', filename='img/room/kits/bundle.jpg') }}" alt="A fully furnished dorm room with all six kits" width="1100" height="825">
+        <div class="kit-body">
+          <span class="tag">Best value · save {{ money(bundle.separate - bundle.price) }}</span>
+          <h3>{{ bundle.name }}</h3>
+          <p class="blurb">Every kit below, in one order: bed, bath, desk, kitchen, laundry and cleaning. Walk into an empty room, walk out of a dorm.</p>
+          <ul>{% for id, k in kits.items() %}<li>{{ k.name }}</li>{% endfor %}</ul>
+          <div class="price-row"><span class="now">{{ money(bundle.price) }}</span><s>{{ money(bundle.separate) }} separately</s></div>
+          <div class="kit-actions">
+            <a class="btn" href="{{ url_for('home') }}?add=bundle#builder-section">Fill my room</a>
+            <a class="btn white" href="{{ url_for('order') }}?kits=bundle">Order the bundle</a>
+          </div>
+        </div>
+      </article>
+
+      {% for id, k in kits.items() %}
+      <article class="kit-card">
+        <div class="kit-media"><img class="kit-art" src="{{ url_for('static', filename='img/room/kits/' ~ id ~ '.jpg') }}" alt="{{ k.name }} items in a dorm room" width="1100" height="733" loading="lazy"><span class="tag">save {{ money(k.separate - k.price) }}</span></div>
+        <div class="kit-body">
+          <h3>{{ k.name }}</h3>
+          <ul>{% for item in k['items'] %}<li>{{ item }}</li>{% endfor %}</ul>
+          <div class="price-row"><span class="now">{{ money(k.price) }}</span><s>{{ money(k.separate) }} separately</s></div>
+          <div class="kit-actions">
+            <a class="btn small blue" href="{{ url_for('home') }}?add={{ id }}#builder-section">Add to my room</a>
+            <a class="btn small white" href="{{ url_for('order') }}?kits={{ id }}">Order this kit</a>
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}
