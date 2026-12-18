@@ -30,9 +30,9 @@
       <div class="stage">
         <div class="room-frame">
           <div class="room" id="room" role="img" aria-label="Your dorm room. It starts empty, and each kit you add places its items in the room.">
-            <img class="bg" src="{{ url_for('static', filename='img/room/bg-day.jpg') }}" alt="" width="1400" height="1050" fetchpriority="high">
-            <img class="bg bg-night" src="{{ url_for('static', filename='img/room/bg-night.jpg') }}" alt="" width="1400" height="1050">
-            <img class="bg bg-lamp" src="{{ url_for('static', filename='img/room/bg-night-lamp.jpg') }}" alt="" width="1400" height="1050">
+            <img class="bg" src="{{ url_for('static', filename='img/room/bg-day.jpg') }}" alt="" width="1152" height="864" fetchpriority="high">
+            <img class="bg bg-night" src="{{ url_for('static', filename='img/room/bg-night.jpg') }}" alt="" width="1152" height="864">
+            <img class="bg bg-lamp" src="{{ url_for('static', filename='img/room/bg-night-lamp.jpg') }}" alt="" width="1152" height="864">
             {% for it in room_items %}<span class="item" data-kit="{{ it.kit }}" data-item="{{ it.id }}" style="left:{{ it.x }}%;top:{{ it.y }}%;width:{{ it.w }}%;height:{{ it.h }}%">
               <img class="d" src="{{ url_for('static', filename='img/room/items/' ~ it.id ~ '-d.webp') }}" alt="">
               <img class="n" src="{{ url_for('static', filename='img/room/items/' ~ it.id ~ '-n.webp') }}" alt="">

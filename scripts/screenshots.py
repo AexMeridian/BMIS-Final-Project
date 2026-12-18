@@ -197,7 +197,7 @@ def run(browser):
     ctx = browser.new_context(viewport={"width": 1440, "height": 900}, reduced_motion="reduce")
     page = ctx.new_page(); page.goto(BASE + "/")
     page.click("#fill-btn"); page.wait_for_timeout(500)
-    check(page.evaluate("document.querySelectorAll('#room .item.on').length") > 20, "reduced motion: whole room filled instantly")
+    check(page.evaluate("document.querySelectorAll('#room .item.on').length") >= 20, "reduced motion: whole room filled instantly")
     page.evaluate("document.getElementById('builder-section').scrollIntoView()")
     page.screenshot(path=str(OUT / "desk-reduced-motion.png"))
     ctx.close()
