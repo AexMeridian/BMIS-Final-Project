@@ -121,7 +121,7 @@ def test_validation_rejects_bad_input(client, app):
     past = (date.today() - timedelta(days=2)).isoformat()
     far = (date.today() + timedelta(days=400)).isoformat()
     cases = [dict(kits=[]), dict(kits=["fake"]), dict(name=""), dict(name="x"), dict(name="<b>hi</b>"),
-             dict(email="nope"), dict(hall="Hogwarts"), dict(room=""), dict(room="x" * 30),
+             dict(email="nope"), dict(hall=""), dict(hall="<b>x</b>"), dict(hall="x" * 90), dict(room=""), dict(room="x" * 30),
              dict(move_in="garbage"), dict(move_in=past), dict(move_in=far), dict(move_in="")]
     for c in cases:
         r = client.post("/order", data=good_form(token, **c))

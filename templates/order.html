@@ -43,11 +43,8 @@
           <span class="hint">We'd send your tracking link here. (We won't, it's a class project.)</span>
           {% if errors.email %}<span class="errmsg" id="email-err">{{ errors.email }}</span>{% endif %}</div>
         <div class="row2">
-          <div class="field {% if errors.hall %}err{% endif %}"><label for="hall">Residence hall</label>
-            <select id="hall" name="hall" required {% if errors.hall %}aria-invalid="true" aria-describedby="hall-err"{% endif %}>
-              <option value="">Choose a hall…</option>
-              {% for h in halls %}<option value="{{ h }}" {% if values.get('hall') == h %}selected{% endif %}>{{ h }}</option>{% endfor %}
-            </select>
+          <div class="field {% if errors.hall %}err{% endif %}"><label for="hall">College and residence hall</label>
+            <input id="hall" name="hall" maxlength="80" required autocomplete="off" placeholder="e.g. State University, Maple Hall" value="{{ values.get('hall', '') }}" {% if errors.hall %}aria-invalid="true" aria-describedby="hall-err"{% endif %}>
             {% if errors.hall %}<span class="errmsg" id="hall-err">{{ errors.hall }}</span>{% endif %}</div>
           <div class="field {% if errors.room %}err{% endif %}"><label for="room">Room number</label>
             <input id="room" name="room" maxlength="8" required placeholder="e.g. 214" value="{{ values.get('room', '') }}" {% if errors.room %}aria-invalid="true" aria-describedby="room-err"{% endif %}>
@@ -55,7 +52,7 @@
         </div>
         <div class="field {% if errors.move_in %}err{% endif %}"><label for="move_in">Move-in date</label>
           <input id="move_in" name="move_in" type="date" min="{{ min_date }}" max="{{ max_date }}" required value="{{ values.get('move_in', default_date) }}" {% if errors.move_in %}aria-invalid="true" aria-describedby="move_in-err"{% endif %}>
-          <span class="hint">We deliver to your hall the day before.</span>
+          <span class="hint">We deliver to your residence hall the day before.</span>
           {% if errors.move_in %}<span class="errmsg" id="move_in-err">{{ errors.move_in }}</span>{% endif %}</div>
       </fieldset>
 
@@ -68,7 +65,7 @@
         <h3>Packing slip <span>BB-PENDING</span></h3>
         <dl>
           <dt>Ship to</dt><dd id="s-name"><span class="empty">your name</span></dd>
-          <dt>Hall</dt><dd id="s-hall"><span class="empty">pick a hall</span></dd>
+          <dt>College</dt><dd id="s-hall"><span class="empty">college and hall</span></dd>
           <dt>Room</dt><dd id="s-room"><span class="empty">room #</span></dd>
           <dt>Move-in</dt><dd id="s-date"><span class="empty">pick a date</span></dd>
         </dl>

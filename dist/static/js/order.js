@@ -35,7 +35,7 @@ document.addEventListener('DOMContentLoaded', function () {
     $('s-total').textContent = money(total); $('s-sep').textContent = money(sep); $('s-save').textContent = money(sep - total);
     function put(id, v, ph) { var el = $(id); if (v) el.textContent = v; else el.innerHTML = '<span class="empty">' + ph + '</span>'; }
     put('s-name', form.name.value.trim(), 'your name');
-    put('s-hall', form.hall.value, 'pick a hall');
+    put('s-hall', form.hall.value.trim(), 'college and hall');
     put('s-room', form.room.value.trim(), 'room #');
     var d = form.move_in.value, txt = '';
     if (d) { var p = d.split('-'); txt = new Date(+p[0], +p[1] - 1, +p[2]).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' }); }

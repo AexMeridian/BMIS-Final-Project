@@ -21,10 +21,6 @@ BUNDLE = {"name": "Whole Room Bundle", "price": 14900, "separate": 26500,
           "items": ["All six kits"]}
 BUNDLE_ID = "bundle"
 
-HALLS = ["Burch Hall", "Campion Hall", "Corkery Hall", "Goller Hall",
-         "Madonna Hall", "Welch Hall", "Coughlin Hall", "Twohy Hall",
-         "Off-campus housing"]
-
 MAX_ADVANCE_DAYS = 120
 
 

@@ -20,6 +20,7 @@ import db
 
 EMAIL_RE = re.compile(r"^[^@\s]{1,64}@[^@\s]{1,255}\.[^@\s]{2,}$")
 ROOM_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9 \-]{0,7}$")
+HALL_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9 ,.'&#/()\-]{2,79}$")
 NAME_RE = re.compile(r"^[^\x00-\x1f<>]{2,60}$")
 
 
@@ -116,7 +117,7 @@ def create_app(test_config=None):
     # ---------- order ----------
     def form_ctx(values=None, errors=None):
         lo, hi = catalog.move_in_bounds()
-        return dict(kits=catalog.KITS, bundle=catalog.BUNDLE, halls=catalog.HALLS,
+        return dict(kits=catalog.KITS, bundle=catalog.BUNDLE, 
                     min_date=lo.isoformat(), max_date=hi.isoformat(),
                     values=values or {}, errors=errors or {}, page="order",
                     default_date=(date.today() + timedelta(days=14)).isoformat())
@@ -146,8 +147,8 @@ def create_app(test_config=None):
             errors["name"] = "Enter your name (2-60 characters)."
         if not EMAIL_RE.match(values["email"]) or len(values["email"]) > 120:
             errors["email"] = "Enter a valid email address."
-        if values["hall"] not in catalog.HALLS:
-            errors["hall"] = "Choose your hall from the list."
+        if not HALL_RE.match(values["hall"]):
+            errors["hall"] = "Enter your college and residence hall (3-80 characters)."
         if not ROOM_RE.match(values["room"]):
             errors["room"] = "Room number: letters, numbers or dashes, up to 8 characters."
         try:

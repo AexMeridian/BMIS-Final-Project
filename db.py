@@ -84,10 +84,10 @@ def clear_samples(path):
 
 
 SAMPLE_PEOPLE = [
-    ("Ava Thompson", "Burch Hall", "214"), ("Marcus Lee", "Campion Hall", "331"),
-    ("Priya Patel", "Corkery Hall", "108"), ("Jordan Ruiz", "Goller Hall", "422"),
-    ("Sam Okafor", "Madonna Hall", "305"), ("Lily Chen", "Welch Hall", "117"),
-    ("Noah Becker", "Coughlin Hall", "260"), ("Emma Larsen", "Twohy Hall", "412"),
+    ("Ava Thompson", "Eastside University, Birch Hall", "214"), ("Marcus Lee", "Cascade College, Pine Hall", "331"),
+    ("Priya Patel", "Lakeview University, Harbor Hall", "108"), ("Jordan Ruiz", "Summit State, Ridge Hall", "422"),
+    ("Sam Okafor", "Riverbend College, Oak Hall", "305"), ("Lily Chen", "Northgate University, Cedar Hall", "117"),
+    ("Noah Becker", "Valley State, Elm Hall", "260"), ("Emma Larsen", "Westfield College, Maple Hall", "412"),
 ]
 SAMPLE_KITS = [["bundle"], ["sleep", "bath"], ["bundle"], ["study", "laundry"],
                ["sleep", "kitchen", "clean"], ["bundle"], ["sleep"], ["bath", "study"]]

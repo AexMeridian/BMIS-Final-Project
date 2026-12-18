@@ -33,7 +33,7 @@ write("/order", order)
 page = client.get("/order").get_data(as_text=True)
 tok = re.search(r'name="csrf_token" value="([^"]+)"', page).group(1)
 r = client.post("/order", data={"csrf_token": tok, "kits": ["sleep", "bath"], "name": "Sample Student",
-    "email": "student@example.com", "hall": __import__("catalog").HALLS[0], "room": "214",
+    "email": "student@example.com", "hall": "State University, Maple Hall", "room": "214",
     "move_in": re.search(r'name="move_in"[^>]*value="([^"]+)"', page).group(1)})
 if r.status_code not in (302, 303):
     sys.exit("could not create demo order: %s" % r.status_code)

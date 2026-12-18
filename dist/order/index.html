@@ -42,7 +42,7 @@
 <section class="section form-sec">
   <div class="wrap order-layout">
     <form method="get" action="/confirmation-demo/" id="order-form" novalidate>
-      <input type="hidden" name="csrf_token" value="llDvnynQQrHy-vQDleEUthlbZD1BVFWcb7mvLc-0rY8">
+      <input type="hidden" name="csrf_token" value="Lt8zj0d9TdmEdZzDUrnHlDXKPCsMsrGJXTbooo5xvR8">
       
 
       <fieldset id="kit-fs" aria-describedby="kits-err">
@@ -97,11 +97,8 @@
           <span class="hint">We'd send your tracking link here. (We won't, it's a class project.)</span>
           </div>
         <div class="row2">
-          <div class="field "><label for="hall">Residence hall</label>
-            <select id="hall" name="hall" required >
-              <option value="">Choose a hall…</option>
-              <option value="Burch Hall" >Burch Hall</option><option value="Campion Hall" >Campion Hall</option><option value="Corkery Hall" >Corkery Hall</option><option value="Goller Hall" >Goller Hall</option><option value="Madonna Hall" >Madonna Hall</option><option value="Welch Hall" >Welch Hall</option><option value="Coughlin Hall" >Coughlin Hall</option><option value="Twohy Hall" >Twohy Hall</option><option value="Off-campus housing" >Off-campus housing</option>
-            </select>
+          <div class="field "><label for="hall">College and residence hall</label>
+            <input id="hall" name="hall" maxlength="80" required autocomplete="off" placeholder="e.g. State University, Maple Hall" value="" >
             </div>
           <div class="field "><label for="room">Room number</label>
             <input id="room" name="room" maxlength="8" required placeholder="e.g. 214" value="" >
@@ -109,7 +106,7 @@
         </div>
         <div class="field "><label for="move_in">Move-in date</label>
           <input id="move_in" name="move_in" type="date" min="2026-12-18" max="2027-04-16" required value="2026-12-31" >
-          <span class="hint">We deliver to your hall the day before.</span>
+          <span class="hint">We deliver to your residence hall the day before.</span>
           </div>
       </fieldset>
 
@@ -122,7 +119,7 @@
         <h3>Packing slip <span>BB-PENDING</span></h3>
         <dl>
           <dt>Ship to</dt><dd id="s-name"><span class="empty">your name</span></dd>
-          <dt>Hall</dt><dd id="s-hall"><span class="empty">pick a hall</span></dd>
+          <dt>College</dt><dd id="s-hall"><span class="empty">college and hall</span></dd>
           <dt>Room</dt><dd id="s-room"><span class="empty">room #</span></dd>
           <dt>Move-in</dt><dd id="s-date"><span class="empty">pick a date</span></dd>
         </dl>

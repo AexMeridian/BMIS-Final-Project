@@ -53,7 +53,7 @@ python scripts/screenshots.py       # drives the site in Edge/Chrome, checks eve
 
 **1:10 Savings + cost.** Scroll briefly past the comparison bars and "How we keep costs low" (online only, bulk buying, standard kits, ship by hall).
 
-**1:20 Order.** Click **Order this room**. "My kits carried over." Type a name, pick a hall, room, date; watch the packing slip update. Place the order.
+**1:20 Order.** Click **Order this room**. "My kits carried over." Type a name, type your college and hall, room, date; watch the packing slip update. Place the order.
 
 **1:40 Confirmation.** Show the order number and tracker animation. "The link has a random token, so nobody can guess someone else's order."
 
@@ -66,7 +66,7 @@ python scripts/screenshots.py       # drives the site in Edge/Chrome, checks eve
 **Server side** is code that runs on *our* computer: `app.py` (Flask) and the SQLite database. The visitor only sees what it sends back. In this project the server:
 
 - owns the **price list** (`catalog.py`) and recalculates every order total itself, ignoring any price sent by the browser;
-- **validates** every order (known kits, real hall, sensible room and date, valid email);
+- **validates** every order (known kits, college and hall entered, sensible room and date, valid email);
 - checks a **CSRF token** so another website can't submit orders for a visitor;
 - saves orders with **parameterized SQL** (`?` placeholders), so typed text can't be run as database commands;
 - creates the **random order link** and checks the **admin password** (kept in an environment variable, not in the code).

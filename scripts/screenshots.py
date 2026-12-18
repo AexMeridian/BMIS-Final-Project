@@ -154,7 +154,7 @@ def run(browser):
         shot("order-empty"); no_overflow("order")
         # validation: submit empty
         page.fill("#name", "Ava Thompson"); page.fill("#email", "ava@example.com")
-        page.select_option("#hall", "Burch Hall"); page.fill("#room", "214")
+        page.fill("#hall", "State University, Maple Hall"); page.fill("#room", "214")
         shot("order-filled")
         check(page.inner_text("#s-total") == "$78", "slip total $78 for Sleep+Bath")
         page.click('input[value="bundle"]'); page.wait_for_timeout(200)
