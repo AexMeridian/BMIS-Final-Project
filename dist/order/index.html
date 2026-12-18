@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order — BunkBasics</title>
+<meta name="description" content="BunkBasics sells dorm room kits to college students. Online only, based in Spokane. Your whole dorm room, $149. (Fictitious company for a class project.)">
+<link rel="icon" href="/static/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/static/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/static/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/static/css/app.css">
+<script src="/static/js/common.js" defer></script>
+<script src="/static/js/order.js" defer></script>
+</head>
+<body class="page-order">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="/" aria-label="BunkBasics home">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="10" fill="none" stroke="#ece8de" stroke-opacity=".35" stroke-width="1.5"/><rect x="9" y="10" width="22" height="6" rx="2" fill="#f0b35b"/><rect x="9" y="24" width="22" height="6" rx="2" fill="#ece8de"/><rect x="9" y="10" width="3" height="20" rx="1.5" fill="#ece8de"/><rect x="28" y="10" width="3" height="20" rx="1.5" fill="#ece8de"/></svg>
+      <span>Bunk<b>Basics</b></span>
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><span></span></button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="/" >Home</a></li>
+      <li><a href="/kits" >Kits</a></li>
+      <li><a href="/about" >About</a></li>
+      <li><a class="btn small" data-order-link href="/order" aria-current="page">Order now</a></li>
+    </ul>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+
+
+<section class="page-head">
+  <div class="wrap">
+    <h1>Place your order.</h1>
+    <p>Pick your kits, tell us where to deliver, and watch your packing slip fill in. No payment needed. This is a class project.</p>
+  </div>
+</section>
+
+<section class="section form-sec">
+  <div class="wrap order-layout">
+    <form method="get" action="/confirmation-demo/" id="order-form" novalidate>
+      <input type="hidden" name="csrf_token" value="iwWCUVYAUUqRL25a1X755pNxvo81MO2uLfnhonDcOEg">
+      
+
+      <fieldset id="kit-fs" aria-describedby="kits-err">
+        <legend><span class="stepn">1</span>Choose your kits</legend>
+        <div class="kit-pick">
+          <label class="pick bundle">
+            <input type="checkbox" name="kits" value="bundle" data-price="149" data-separate="265" data-name="Whole Room Bundle" data-items="All six kits" >
+            <span class="tile"><span class="box"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#07080b" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>Whole Room Bundle</b><small>All six kits · save $116</small></span><span class="p">$149</span></span>
+          </label>
+          
+          <label class="pick">
+            <input type="checkbox" name="kits" value="sleep" data-price="49" data-separate="72" data-name="Sleep Kit" data-items="Twin XL sheets|Pillow|Comforter" >
+            <span class="tile"><span class="box"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#07080b" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>Sleep Kit</b><small>3 items</small></span><span class="p">$49</span></span>
+          </label>
+          
+          <label class="pick">
+            <input type="checkbox" name="kits" value="bath" data-price="29" data-separate="43" data-name="Bath Kit" data-items="2 towels|Shower caddy|Sandals" >
+            <span class="tile"><span class="box"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#07080b" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>Bath Kit</b><small>3 items</small></span><span class="p">$29</span></span>
+          </label>
+          
+          <label class="pick">
+            <input type="checkbox" name="kits" value="study" data-price="34" data-separate="49" data-name="Study Kit" data-items="LED lamp|3 notebooks|Pens|Desk organizer" >
+            <span class="tile"><span class="box"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#07080b" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>Study Kit</b><small>4 items</small></span><span class="p">$34</span></span>
+          </label>
+          
+          <label class="pick">
+            <input type="checkbox" name="kits" value="kitchen" data-price="32" data-separate="46" data-name="Kitchen Kit" data-items="Bowl|Plate|Mug|Utensils|Containers" >
+            <span class="tile"><span class="box"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#07080b" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>Kitchen Kit</b><small>5 items</small></span><span class="p">$32</span></span>
+          </label>
+          
+          <label class="pick">
+            <input type="checkbox" name="kits" value="laundry" data-price="18" data-separate="27" data-name="Laundry Kit" data-items="Hamper|Wash bag|40 detergent pods" >
+            <span class="tile"><span class="box"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#07080b" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>Laundry Kit</b><small>3 items</small></span><span class="p">$18</span></span>
+          </label>
+          
+          <label class="pick">
+            <input type="checkbox" name="kits" value="clean" data-price="19" data-separate="28" data-name="Clean Kit" data-items="Spray|Wipes|Broom and dustpan|Trash bags" >
+            <span class="tile"><span class="box"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#07080b" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>Clean Kit</b><small>4 items</small></span><span class="p">$19</span></span>
+          </label>
+          
+        </div>
+        <p class="errmsg" id="kits-err" role="alert"></p>
+      </fieldset>
+
+      <fieldset>
+        <legend><span class="stepn">2</span>Where should it go?</legend>
+        <div class="field "><label for="name">Full name</label>
+          <input id="name" name="name" autocomplete="name" maxlength="60" required value="" >
+          </div>
+        <div class="field "><label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" maxlength="120" required value="" >
+          <span class="hint">We'd send your tracking link here. (We won't, it's a class project.)</span>
+          </div>
+        <div class="row2">
+          <div class="field "><label for="hall">Residence hall</label>
+            <select id="hall" name="hall" required >
+              <option value="">Choose a hall…</option>
+              <option value="Burch Hall" >Burch Hall</option><option value="Campion Hall" >Campion Hall</option><option value="Corkery Hall" >Corkery Hall</option><option value="Goller Hall" >Goller Hall</option><option value="Madonna Hall" >Madonna Hall</option><option value="Welch Hall" >Welch Hall</option><option value="Coughlin Hall" >Coughlin Hall</option><option value="Twohy Hall" >Twohy Hall</option><option value="Off-campus housing" >Off-campus housing</option>
+            </select>
+            </div>
+          <div class="field "><label for="room">Room number</label>
+            <input id="room" name="room" maxlength="8" required placeholder="e.g. 214" value="" >
+            </div>
+        </div>
+        <div class="field "><label for="move_in">Move-in date</label>
+          <input id="move_in" name="move_in" type="date" min="2026-12-18" max="2027-04-16" required value="2026-12-31" >
+          <span class="hint">We deliver to your hall the day before.</span>
+          </div>
+      </fieldset>
+
+      <p class="notice"><strong>Static demo.</strong> This copy is hosted without a server, so the button opens an example confirmation. The full version checks prices and saves orders on the server. There are no payment fields, nothing is charged, and nothing ships. Prices are set and checked by our server when you submit.</p>
+      <button class="btn blue big" type="submit">Place my order</button>
+    </form>
+
+    <aside class="slip-wrap" aria-label="Live packing slip">
+      <div class="slip" id="slip">
+        <h3>Packing slip <span>BB-PENDING</span></h3>
+        <dl>
+          <dt>Ship to</dt><dd id="s-name"><span class="empty">your name</span></dd>
+          <dt>Hall</dt><dd id="s-hall"><span class="empty">pick a hall</span></dd>
+          <dt>Room</dt><dd id="s-room"><span class="empty">room #</span></dd>
+          <dt>Move-in</dt><dd id="s-date"><span class="empty">pick a date</span></dd>
+        </dl>
+        <hr>
+        <ul id="s-items" aria-live="polite"><li class="empty">No kits yet. Choose one on the left.</li></ul>
+        <hr>
+        <div class="tot"><span>Bought separately</span><span id="s-sep">$0</span></div>
+        <div class="tot save"><span>You save</span><span id="s-save">$0</span></div>
+        <div class="tot grand"><span>Total</span><span id="s-total">$0</span></div>
+        <div class="stamp">NO PAYMENT<br>NEEDED</div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot">
+      <div class="foot-pitch">
+        <p class="foot-line">Your whole dorm room, $149.</p>
+        <p>Six kits, one box, delivered to your hall. Online only, from Spokane, WA.</p>
+        <a class="btn small" data-order-link href="/order">Start an order</a>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <ul><li><a href="/#builder">Build your room</a></li><li><a href="/kits">All kits</a></li><li><a href="/order">Place an order</a></li></ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul><li><a href="/about">About us</a></li><li><a href="/about#contact">Contact</a></li><li><a href="/admin">Staff sign-in</a></li></ul>
+      </div>
+    </div>
+    <div class="wordmark" aria-hidden="true">BunkBasics</div>
+    <div class="legal"><span><strong>Fictitious company for a class project.</strong></span><span>No real orders, payments or products.</span></div>
+  </div>
+</footer>
+</body>
+</html>

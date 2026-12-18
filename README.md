@@ -100,3 +100,6 @@ python scripts/render/postprocess_layers.py
 
 ## About the fonts
 The site uses two open-source fonts (SIL Open Font License), bundled in `static/fonts/` so it works offline: Bricolage Grotesque (headlines) and Inter Tight (text). All styling lives in one file, `static/css/app.css`.
+
+## Cloudflare (static demo)
+Cloudflare cannot run Flask, so `scripts/build_static.py` builds a static copy into `dist/` and `wrangler.jsonc` deploys it. In that copy the order button opens an example confirmation and `/admin` explains it needs the Flask server. Rebuild with `.venv/Scripts/python scripts/build_static.py`, commit `dist/`, and push.
