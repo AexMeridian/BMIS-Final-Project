@@ -39,10 +39,10 @@ def create_app(test_config=None):
     db.init_db(app.config["DATABASE"])
 
     # photo-realistic room layers (rendered offline by scripts/render); back-to-front drawing order
-    z_order = ["bath_towels", "bath_caddy", "clean_broom", "sleep_bed",
+    z_order = ["bath_towels", "bath_caddy", "clean_broom", "sleep_sheet", "sleep_comforter", "sleep_pillow",
                "kitchen_plates", "kitchen_bowl", "kitchen_mug", "kitchen_utensils", "kitchen_containers",
                "study_notebooks", "study_pens", "study_organizer", "study_lamp",
-               "clean_spray", "clean_wipes", "laundry_pods", "bath_sandals", "laundry_bag", "laundry_hamper", "clean_bags"]
+               "clean_spray", "clean_wipes", "laundry_pods", "clean_bags", "bath_sandals", "laundry_bag", "laundry_hamper"]
     manifest_path = os.path.join(app.static_folder, "img", "room", "manifest.json")
     room_items = []
     if os.path.exists(manifest_path):
