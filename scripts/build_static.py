@@ -13,7 +13,7 @@ DIST = os.path.join(ROOT, "dist")
 app = create_app()
 client = app.test_client()
 shutil.rmtree(DIST, ignore_errors=True)
-shutil.copytree(os.path.join(ROOT, "static"), os.path.join(DIST, "static"))
+shutil.copytree(os.path.join(ROOT, "static"), os.path.join(DIST, "static"), dirs_exist_ok=True)
 
 def write(path, html):
     out = os.path.join(DIST, path.strip("/"), "index.html") if path != "/" else os.path.join(DIST, "index.html")
